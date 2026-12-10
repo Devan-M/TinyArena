@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Warrior_Red_Override
+  m_Controller: {fileID: 9100000, guid: 79a4391e17170a14da8f76c5aa26661b, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 435fa03536750d34cb3c879cd6abbefe, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 679224402b15a4549a66fadc3a9d4ac4, type: 2}
+  - m_OriginalClip: {fileID: -3100369314251171874, guid: 16a8e4d0d9530cd4ea79b60519d0d8cd, type: 3}
+    m_OverrideClip: {fileID: -3100369314251171874, guid: 4e29d6f2a71ed06488c94321fecea09f, type: 3}
+  - m_OriginalClip: {fileID: 5522812681064789136, guid: 16a8e4d0d9530cd4ea79b60519d0d8cd, type: 3}
+    m_OverrideClip: {fileID: 5522812681064789136, guid: 4e29d6f2a71ed06488c94321fecea09f, type: 3}
