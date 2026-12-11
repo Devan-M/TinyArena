@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 8137040440959200511}
   - component: {fileID: 9010298947264486757}
   - component: {fileID: -4394063883205399594}
+  - component: {fileID: -5617108764054228122}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Untagged
@@ -86,11 +87,11 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingLayerID: 505119609
+  m_SortingLayer: 2
+  m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -5163448586913889922, guid: 16a8e4d0d9530cd4ea79b60519d0d8cd, type: 3}
+  m_Sprite: {fileID: -727124567434438570, guid: a951c68cbce9f8541896931f20c2cd09, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -183,9 +184,9 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.032170773, y: 1.3752058}
-  m_Size: {x: 0.55017614, y: 0.5589733}
-  m_Direction: 0
+  m_Offset: {x: -0.021952454, y: 0.99283624}
+  m_Size: {x: 0.6584229, y: 0.22797611}
+  m_Direction: 1
 --- !u!114 &4587131660347629350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -261,6 +262,22 @@ MonoBehaviour:
   red: {fileID: 22100000, guid: 3f6e3e45045913543a96805b53b29904, type: 2}
   yellow: {fileID: 22100000, guid: 31895e1203651b94ab19590c29e3507c, type: 2}
   initialColor: 2
+--- !u!114 &-5617108764054228122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6742752460945137593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aff350ae59070384aadbd025ee377ef6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YSort
+  spriteRenderer: {fileID: 0}
+  sortingCollider: {fileID: 0}
+  sortingMultiplier: 100
+  sortingOffset: 0
 --- !u!1 &8297653053959544434
 GameObject:
   m_ObjectHideFlags: 0

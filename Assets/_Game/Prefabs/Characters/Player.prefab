@@ -56,8 +56,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 22100000, guid: 3a1d468b6dc2e214caaa63c09d39c9eb, type: 2}
     - target: {fileID: 3626916397498700004, guid: 16a8e4d0d9530cd4ea79b60519d0d8cd, type: 3}
+      propertyPath: m_SortingLayer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: 16a8e4d0d9530cd4ea79b60519d0d8cd, type: 3}
       propertyPath: m_SortingOrder
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: 16a8e4d0d9530cd4ea79b60519d0d8cd, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 505119609
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 16a8e4d0d9530cd4ea79b60519d0d8cd, type: 3}
       propertyPath: m_LocalPosition.x
@@ -124,6 +132,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: 16a8e4d0d9530cd4ea79b60519d0d8cd, type: 3}
       insertIndex: -1
       addedObject: {fileID: -1420087419354074961}
+    - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: 16a8e4d0d9530cd4ea79b60519d0d8cd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1650342244256223514}
   m_SourcePrefab: {fileID: -8435245712485981826, guid: 16a8e4d0d9530cd4ea79b60519d0d8cd, type: 3}
 --- !u!1 &1582562820307164403 stripped
 GameObject:
@@ -191,9 +202,9 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.032170773, y: 1.3752058}
-  m_Size: {x: 0.55017614, y: 0.5589733}
-  m_Direction: 0
+  m_Offset: {x: -0.021952454, y: 0.99283624}
+  m_Size: {x: 0.6584229, y: 0.22797611}
+  m_Direction: 1
 --- !u!114 &6751119630431894901
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -256,8 +267,29 @@ MonoBehaviour:
   red: {fileID: 22100000, guid: 3f6e3e45045913543a96805b53b29904, type: 2}
   yellow: {fileID: 22100000, guid: 31895e1203651b94ab19590c29e3507c, type: 2}
   initialColor: 0
+--- !u!114 &1650342244256223514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1582562820307164403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aff350ae59070384aadbd025ee377ef6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YSort
+  spriteRenderer: {fileID: 5123828566641531775}
+  sortingCollider: {fileID: 1198728088691500708}
+  sortingMultiplier: 100
+  sortingOffset: 0
 --- !u!4 &1737155870780929174 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7878350319992209165, guid: 16a8e4d0d9530cd4ea79b60519d0d8cd, type: 3}
+  m_PrefabInstance: {fileID: 8452724132572416923}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &5123828566641531775 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 3626916397498700004, guid: 16a8e4d0d9530cd4ea79b60519d0d8cd, type: 3}
   m_PrefabInstance: {fileID: 8452724132572416923}
   m_PrefabAsset: {fileID: 0}

@@ -194,7 +194,7 @@ TilemapRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: dfd317db1a3751a40ad8cdd6250db07a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -213,8 +213,8 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1820804293
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -7507,7 +7507,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000
+  m_ApplyToSortingLayers: 00000000c544876c79831b1e
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -7615,7 +7615,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &911524714
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7648,6 +7648,157 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1061216050
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1061216051}
+  m_Layer: 0
+  m_Name: WorldObjects
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1061216051
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1061216050}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2060793972
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2060793974}
+  - component: {fileID: 2060793973}
+  m_Layer: 0
+  m_Name: WorldGenerator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2060793973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060793972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d88bd69431e813d469773f0b85a01a0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldGenerator
+  player: {fileID: 57319046}
+  groundTilemap: {fileID: 110489753}
+  grassTile: {fileID: 11400000, guid: 86d37d1e9653432489dc671567d927d3, type: 2}
+  worldObjects: {fileID: 1061216051}
+  chunkSize: 32
+  renderDistance: 1
+  worldSeed: 12345
+  safeSpawnRadius: 5
+  spawnGroups:
+  - groupName: Rocks
+    prefabs:
+    - {fileID: 7265016123478469137, guid: cee1546aa555fb2489cd38d163966dcf, type: 3}
+    - {fileID: 7265016123478469137, guid: 25926f05f0c572e4aa516b1f86559076, type: 3}
+    - {fileID: 7265016123478469137, guid: 49d494d9cedb3d047840dfabe1f2fadc, type: 3}
+    minPerChunk: 3
+    maxPerChunk: 6
+    minDistance: 3
+    spawnChance: 1
+    respectSafeZone: 1
+  - groupName: Bushes
+    prefabs:
+    - {fileID: 7265016123478469137, guid: 9a6cd90bd40d6284b821e0938febeff3, type: 3}
+    - {fileID: 7265016123478469137, guid: 8c04f7e347092104283af96db13eace4, type: 3}
+    - {fileID: 7265016123478469137, guid: 713347343b7b92745b19fe7513f2310d, type: 3}
+    - {fileID: 7265016123478469137, guid: d4e3d27c3f0827c47bc045728a9d6de3, type: 3}
+    - {fileID: 7265016123478469137, guid: f40d5656ba21a7c4ca4ca3b85a289b99, type: 3}
+    minPerChunk: 6
+    maxPerChunk: 12
+    minDistance: 2
+    spawnChance: 1
+    respectSafeZone: 1
+  - groupName: Mushrooms
+    prefabs:
+    - {fileID: 7265016123478469137, guid: 89be4b661ec0ba148bd5f5d5662da63b, type: 3}
+    - {fileID: 7265016123478469137, guid: e743d0f232d6cbb4396894dd09025b44, type: 3}
+    - {fileID: 7265016123478469137, guid: c83ce14984486124ca5dcbb9ee2bc8d5, type: 3}
+    minPerChunk: 4
+    maxPerChunk: 8
+    minDistance: 1
+    spawnChance: 1
+    respectSafeZone: 1
+  - groupName: Pumpkins
+    prefabs:
+    - {fileID: 7265016123478469137, guid: 1dd7b04ef8ad6bf469859553f03578a9, type: 3}
+    - {fileID: 7265016123478469137, guid: e56e3e5e09654e446993569b5855d8b5, type: 3}
+    minPerChunk: 1
+    maxPerChunk: 3
+    minDistance: 2
+    spawnChance: 0.5
+    respectSafeZone: 1
+  - groupName: Bones
+    prefabs:
+    - {fileID: 7265016123478469137, guid: 9442ce4ab04ed114389bfc0c1227db67, type: 3}
+    - {fileID: 7265016123478469137, guid: d195c5eec002c494ea5f8d5128cbb90a, type: 3}
+    minPerChunk: 1
+    maxPerChunk: 3
+    minDistance: 2
+    spawnChance: 0.5
+    respectSafeZone: 1
+  - groupName: Signs
+    prefabs:
+    - {fileID: 7265016123478469137, guid: 9b17d12abad5a574cafb33d2864300e1, type: 3}
+    - {fileID: 7265016123478469137, guid: 1b5506b9cf6798e4682e93201fcd490a, type: 3}
+    minPerChunk: 1
+    maxPerChunk: 1
+    minDistance: 4
+    spawnChance: 0.15
+    respectSafeZone: 1
+  - groupName: Scarecrows
+    prefabs:
+    - {fileID: 7265016123478469137, guid: d64b1963302e02144a6c847327a24194, type: 3}
+    minPerChunk: 1
+    maxPerChunk: 1
+    minDistance: 4
+    spawnChance: 0.1
+    respectSafeZone: 1
+--- !u!4 &2060793974
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060793972}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &4112626743046873678
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7656,10 +7807,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -1420087419354074961, guid: a9c2cf5f978c4dd41ab4080e43fd98a1, type: 3}
-      propertyPath: initialColor
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1582562820307164403, guid: a9c2cf5f978c4dd41ab4080e43fd98a1, type: 3}
       propertyPath: m_Name
       value: Player
@@ -7718,3 +7865,5 @@ SceneRoots:
   - {fileID: 4112626743046873678}
   - {fileID: 878220373}
   - {fileID: 911524715}
+  - {fileID: 2060793974}
+  - {fileID: 1061216051}
