@@ -19,7 +19,31 @@ public class WorldGenerator : MonoBehaviour
     [Min(0)] public float safeSpawnRadius = 5f;
     public EnvironmentSpawnGroup[] spawnGroups;
 
+    [Header("Dynamic Drop Settings")]
+    [SerializeField] private LayerMask dropObstacleLayers;
+
+    [SerializeField, Min(0.05f)]
+    private float dropClearanceRadius = 0.35f;
+
+    [SerializeField, Min(0.1f)]
+    private float dropSearchStep = 0.25f;
+
+    [SerializeField, Min(1)]
+    private int dropSearchRings = 12;
+
+    [SerializeField, Min(4)]
+    private int dropSearchDirections = 16;
+
+
     private HashSet<Vector2Int> loadedChunks = new();
+
+    private readonly WorldResourceState resourceState = new();
+
+    private readonly Dictionary<int, GameObject>
+        activeDynamicDrops = new();
+
+    private readonly HashSet<int>
+        pendingDynamicDrops = new();
 
     private Dictionary<Vector2Int, List<GameObject>>
         chunkObjects = new();
@@ -65,7 +89,10 @@ public class WorldGenerator : MonoBehaviour
 
             UpdateChunks();
         }
+
+        UpdatePendingDynamicDrops();
     }
+
 
     Vector2Int GetPlayerChunk()
     {
@@ -140,6 +167,8 @@ public class WorldGenerator : MonoBehaviour
         groundTilemap.SetTilesBlock(bounds, tiles);
 
         GenerateEnvironment(chunk);
+
+        RestoreDynamicDrops(chunk);
     }
 
     void GenerateEnvironment(Vector2Int chunk)
@@ -274,17 +303,60 @@ public class WorldGenerator : MonoBehaviour
                 random.Next(group.prefabs.Length)
             ];
 
+
             if (prefab == null)
                 continue;
 
-            GameObject instance = Instantiate(
-                prefab,
-                position,
-                Quaternion.identity,
-                worldObjects
-            );
+            bool isPickup =
+                prefab.GetComponent<ResourcePickup>() != null;
 
-            objects.Add(instance);
+            bool wasCollected =
+                isPickup && resourceState.IsPickupCollected(cell);
+
+            if (!wasCollected)
+            {
+                GameObject instance = Instantiate(
+                    prefab,
+                    position,
+                    Quaternion.identity,
+                    worldObjects
+                );
+
+                objects.Add(instance);
+
+                ResourcePickup pickup =
+                    instance.GetComponent<ResourcePickup>();
+
+                if (pickup != null)
+                {
+                    pickup.InitializePersistence(
+                        resourceState,
+                        cell
+                    );
+                }
+
+
+                ResourceNode resourceNode =
+                    instance.GetComponent<ResourceNode>();
+
+                if (resourceNode != null)
+                {
+                    resourceNode.InitializePersistence(
+                        resourceState,
+                        cell
+                    );
+
+                    ResourceNodeVisual resourceVisual =
+                        instance.GetComponent<ResourceNodeVisual>();
+
+                    if (resourceVisual != null)
+                    {
+                        resourceVisual.RestoreVisualState();
+                    }
+                }
+
+            }
+
 
             occupiedPositions.Add(
                 new SpawnedPosition(
@@ -377,8 +449,244 @@ public class WorldGenerator : MonoBehaviour
         }
     }
 
+
+    private Vector2Int GetPositionChunk(Vector3 position)
+    {
+        Vector3Int cell = groundTilemap.WorldToCell(position);
+
+        return new Vector2Int(
+            Mathf.FloorToInt((float)cell.x / chunkSize),
+            Mathf.FloorToInt((float)cell.y / chunkSize)
+        );
+    }
+
+
+    private bool IsDropPositionFree(Vector3 position)
+    {
+        if (!IsPositionLoaded(position))
+            return false;
+
+        Collider2D obstacle = Physics2D.OverlapCircle(
+            position,
+            dropClearanceRadius,
+            dropObstacleLayers
+        );
+
+        return obstacle == null;
+    }
+
+    private bool TryFindSafeDropPosition(
+        Vector3 desiredPosition,
+        out Vector3 safePosition)
+    {
+        if (IsDropPositionFree(desiredPosition))
+        {
+            safePosition = desiredPosition;
+            return true;
+        }
+
+        for (int ring = 1; ring <= dropSearchRings; ring++)
+        {
+            float radius = ring * dropSearchStep;
+
+            for (int i = 0; i < dropSearchDirections; i++)
+            {
+                float angle =
+                    (360f / dropSearchDirections) * i
+                    * Mathf.Deg2Rad;
+
+                Vector3 offset = new Vector3(
+                    Mathf.Cos(angle) * radius,
+                    Mathf.Sin(angle) * radius,
+                    0f
+                );
+
+                Vector3 candidate =
+                    desiredPosition + offset;
+
+                if (IsDropPositionFree(candidate))
+                {
+                    safePosition = candidate;
+                    return true;
+                }
+            }
+        }
+
+        safePosition = desiredPosition;
+        return false;
+    }
+
+
+    public void RegisterDynamicDrop(
+        GameObject prefab,
+        Vector3 position,
+        float delay = 0f)
+    {
+        if (prefab == null)
+            return;
+
+        if (prefab.GetComponent<ResourcePickup>() == null)
+        {
+            Debug.LogWarning(
+                $"Invalid pickup prefab: {prefab.name}"
+            );
+
+            return;
+        }
+
+        Physics2D.SyncTransforms();
+
+        Vector3 finalPosition = position;
+
+        if (TryFindSafeDropPosition(
+            position,
+            out Vector3 safePosition))
+        {
+            finalPosition = safePosition;
+        }
+        else
+        {
+            // Preserva o recurso caso nenhuma posição
+            // alternativa seja encontrada.
+            Debug.LogWarning(
+                $"No safe drop position found: {prefab.name}"
+            );
+        }
+
+        Vector2Int chunk = GetPositionChunk(finalPosition);
+
+        DynamicResourceDrop drop = resourceState.RegisterDrop(
+            prefab,
+            finalPosition,
+            chunk,
+            Time.time + Mathf.Max(0f, delay)
+        );
+
+        if (delay > 0f)
+        {
+            pendingDynamicDrops.Add(drop.Id);
+        }
+        else
+        {
+            TrySpawnDynamicDrop(drop);
+        }
+    }
+
+
+    private void TrySpawnDynamicDrop(
+        DynamicResourceDrop drop)
+    {
+        if (!chunkObjects.ContainsKey(drop.Chunk))
+            return;
+
+        if (activeDynamicDrops.ContainsKey(drop.Id))
+            return;
+
+        if (Time.time < drop.SpawnTime)
+        {
+            pendingDynamicDrops.Add(drop.Id);
+            return;
+        }
+
+        GameObject instance = Instantiate(
+            drop.Prefab,
+            drop.Position,
+            Quaternion.identity,
+            worldObjects
+        );
+
+        ResourcePickup pickup =
+            instance.GetComponent<ResourcePickup>();
+
+        pickup.InitializeDynamicPersistence(
+            this,
+            drop.Id
+        );
+
+        activeDynamicDrops.Add(drop.Id, instance);
+    }
+
+    private void RestoreDynamicDrops(Vector2Int chunk)
+    {
+        List<DynamicResourceDrop> drops =
+            resourceState.GetDropsForChunk(chunk);
+
+        foreach (DynamicResourceDrop drop in drops)
+        {
+            TrySpawnDynamicDrop(drop);
+        }
+    }
+
+    private void UnloadDynamicDrops(Vector2Int chunk)
+    {
+        List<DynamicResourceDrop> drops =
+            resourceState.GetDropsForChunk(chunk);
+
+        foreach (DynamicResourceDrop drop in drops)
+        {
+            if (activeDynamicDrops.TryGetValue(
+                drop.Id,
+                out GameObject instance))
+            {
+                activeDynamicDrops.Remove(drop.Id);
+
+                if (instance != null)
+                {
+                    instance.SetActive(false);
+                    Destroy(instance);
+                }
+            }
+        }
+    }
+
+    private void UpdatePendingDynamicDrops()
+    {
+        if (pendingDynamicDrops.Count == 0)
+            return;
+
+        List<int> completed = new();
+
+        foreach (int id in pendingDynamicDrops)
+        {
+            if (!resourceState.TryGetDrop(
+                id,
+                out DynamicResourceDrop drop))
+            {
+                completed.Add(id);
+                continue;
+            }
+
+            if (Time.time < drop.SpawnTime)
+                continue;
+
+            TrySpawnDynamicDrop(drop);
+
+            completed.Add(id);
+        }
+
+        foreach (int id in completed)
+        {
+            pendingDynamicDrops.Remove(id);
+        }
+    }
+
+    public bool CollectDynamicDrop(int id)
+    {
+        if (!resourceState.RemoveDrop(id))
+            return false;
+
+        activeDynamicDrops.Remove(id);
+        pendingDynamicDrops.Remove(id);
+
+        return true;
+    }
+
+
+
     void RemoveChunk(Vector2Int chunk)
     {
+        UnloadDynamicDrops(chunk);
+
         BoundsInt bounds = GetChunkBounds(chunk);
 
         TileBase[] emptyTiles = new TileBase[
@@ -405,4 +713,5 @@ public class WorldGenerator : MonoBehaviour
             chunkObjects.Remove(chunk);
         }
     }
+
 }

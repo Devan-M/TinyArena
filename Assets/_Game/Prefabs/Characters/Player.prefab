@@ -135,6 +135,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: 16a8e4d0d9530cd4ea79b60519d0d8cd, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1650342244256223514}
+    - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: 16a8e4d0d9530cd4ea79b60519d0d8cd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -2725284252292613882}
   m_SourcePrefab: {fileID: -8435245712485981826, guid: 16a8e4d0d9530cd4ea79b60519d0d8cd, type: 3}
 --- !u!1 &1582562820307164403 stripped
 GameObject:
@@ -253,6 +256,11 @@ MonoBehaviour:
   obstacleLayers:
     serializedVersion: 2
     m_Bits: 256
+  canHarvestResources: 1
+  resourceLayers:
+    serializedVersion: 2
+    m_Bits: 256
+  resourceDamage: 25
 --- !u!114 &-1420087419354074961
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -286,6 +294,18 @@ MonoBehaviour:
   sortingCollider: {fileID: 1198728088691500708}
   sortingMultiplier: 100
   sortingOffset: 0
+--- !u!114 &-2725284252292613882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1582562820307164403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 607565370877a154998670bbbe742f2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceInventory
 --- !u!4 &1737155870780929174 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7878350319992209165, guid: 16a8e4d0d9530cd4ea79b60519d0d8cd, type: 3}

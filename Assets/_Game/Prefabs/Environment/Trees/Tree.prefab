@@ -13,6 +13,9 @@ GameObject:
   - component: {fileID: 288011334112159766}
   - component: {fileID: 1656508446031698568}
   - component: {fileID: 5756741188823963246}
+  - component: {fileID: 6009565257515389488}
+  - component: {fileID: 4076551671830437197}
+  - component: {fileID: 4693613452878906172}
   m_Layer: 8
   m_Name: Tree
   m_TagString: Untagged
@@ -169,3 +172,53 @@ MonoBehaviour:
   sortingCollider: {fileID: 1656508446031698568}
   sortingMultiplier: 100
   sortingOffset: 0
+--- !u!114 &6009565257515389488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508703020882403991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 361d1c76508e2cd499ac4fc4a4c1a07c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceNode
+  resourceType: 0
+  maxHealth: 100
+  resourceAmount: 3
+--- !u!114 &4076551671830437197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508703020882403991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19f31942f474cb043804ddd8d9b4a5b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceNodeVisual
+  animator: {fileID: 288011334112159766}
+  obstacleColliders:
+  - {fileID: 1656508446031698568}
+  hitTrigger: Hit
+  depletedTrigger: Chop
+  depletedState: Tree_Chopped
+  disableCollidersOnDepleted: 0
+--- !u!114 &4693613452878906172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508703020882403991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d832566e148f0a24283d598e653a7b00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceDrop
+  pickupPrefab: {fileID: 3128375029633484595, guid: a047e7d80c661354ba2eda08c43cc0e4, type: 3}
+  dropRadius: 0.8
+  dropOffset: {x: 0, y: 0}
+  dropInterval: 0.15

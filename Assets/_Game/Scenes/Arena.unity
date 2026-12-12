@@ -146,6 +146,7 @@ GameObject:
   - component: {fileID: 110489751}
   - component: {fileID: 110489753}
   - component: {fileID: 110489752}
+  - component: {fileID: 110489754}
   m_Layer: 0
   m_Name: Ground
   m_TagString: Untagged
@@ -7318,6 +7319,28 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!95 &110489754
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 110489750}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 404e22a59199b774db6cd9a0fe9f375c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -7633,7 +7656,7 @@ MonoBehaviour:
   mainCamera: {fileID: 519420031}
   worldGenerator: {fileID: 2060793973}
   spawnInterval: 3
-  maxEnemies: 10
+  maxEnemies: 1
   spawnMargin: 2
   spawnExtraDistance: 2
   blockedLayers:
@@ -7817,6 +7840,24 @@ MonoBehaviour:
     minDistance: 5
     footprintRadius: 2.2
     spawnChance: 0.7
+    respectSafeZone: 1
+  - groupName: Gold
+    prefabs:
+    - {fileID: 3128375029633484595, guid: ddacae6416f65a946a79133af0b0e635, type: 3}
+    minPerChunk: 1
+    maxPerChunk: 1
+    minDistance: 1
+    footprintRadius: 0.3
+    spawnChance: 0.03
+    respectSafeZone: 1
+  - groupName: Wood
+    prefabs:
+    - {fileID: 3128375029633484595, guid: a047e7d80c661354ba2eda08c43cc0e4, type: 3}
+    minPerChunk: 1
+    maxPerChunk: 1
+    minDistance: 1
+    footprintRadius: 0.3
+    spawnChance: 0.1
     respectSafeZone: 1
 --- !u!4 &2060793974
 Transform:

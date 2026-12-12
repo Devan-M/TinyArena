@@ -14,6 +14,11 @@ public class WarriorCombat : MonoBehaviour
     [Header("Obstacle Settings")]
     [SerializeField] private LayerMask obstacleLayers;
 
+    [Header("Resource Settings")]
+    [SerializeField] private bool canHarvestResources = false;
+    [SerializeField] private LayerMask resourceLayers;
+    [SerializeField, Min(1)] private int resourceDamage = 25;
+
     private Animator anim;
     private SpriteRenderer spriteRenderer;
     private Health health;
@@ -77,6 +82,11 @@ public class WarriorCombat : MonoBehaviour
                 targetHealth.TakeDamage(attackDamage);
             }
         }
+
+        if (canHarvestResources)
+        {
+            HarvestResources();
+        }
     }
 
     private bool HasClearAttackPath(Collider2D target)
@@ -113,4 +123,82 @@ public class WarriorCombat : MonoBehaviour
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(attackPoint.position, attackRadius);
     }
+
+
+    private void HarvestResources()
+    {
+        Collider2D[] targets = Physics2D.OverlapCircleAll(
+            attackPoint.position,
+            attackRadius,
+            resourceLayers
+        );
+
+        HashSet<ResourceNode> damagedResources = new();
+
+        foreach (Collider2D target in targets)
+        {
+            ResourceNode resource =
+                target.GetComponentInParent<ResourceNode>();
+
+            if (resource == null || resource.IsDepleted)
+                continue;
+
+            if (!HasClearResourcePath(target, resource))
+                continue;
+
+            if (damagedResources.Add(resource))
+            {
+                resource.TakeDamage(resourceDamage);
+
+                Debug.Log(
+                    $"{resource.Type}: " +
+                    $"{resource.CurrentHealth}/{resource.MaxHealth}"
+                );
+            }
+        }
+    }
+
+
+    private bool HasClearResourcePath(
+        Collider2D target,
+        ResourceNode resource)
+    {
+        Vector2 origin = bodyCollider != null
+            ? (Vector2)bodyCollider.bounds.center
+            : (Vector2)transform.position;
+
+        Vector2 destination = target.bounds.center;
+
+        RaycastHit2D[] hits = Physics2D.LinecastAll(
+            origin,
+            destination,
+            obstacleLayers
+        );
+
+        foreach (RaycastHit2D hit in hits)
+        {
+            if (hit.collider == null)
+                continue;
+
+            ResourceNode hitResource =
+                hit.collider.GetComponentInParent<ResourceNode>();
+
+            if (hitResource == resource)
+                continue;
+
+            Debug.DrawLine(
+                origin, destination, Color.red, 0.5f
+            );
+
+            return false;
+        }
+
+        Debug.DrawLine(
+            origin, destination, Color.green, 0.5f
+        );
+
+        return true;
+    }
+
+
 }
