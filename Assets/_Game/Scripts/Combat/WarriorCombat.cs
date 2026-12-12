@@ -11,9 +11,13 @@ public class WarriorCombat : MonoBehaviour
     [SerializeField] private float attackCooldown = 0.8f;
     [SerializeField] private LayerMask targetLayers;
 
+    [Header("Obstacle Settings")]
+    [SerializeField] private LayerMask obstacleLayers;
+
     private Animator anim;
     private SpriteRenderer spriteRenderer;
     private Health health;
+    private Collider2D bodyCollider;
     private float nextAttackTime;
 
     private void Awake()
@@ -21,6 +25,7 @@ public class WarriorCombat : MonoBehaviour
         anim = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         health = GetComponent<Health>();
+        bodyCollider = GetComponent<Collider2D>();
     }
 
     public void TryAttack()
@@ -57,13 +62,47 @@ public class WarriorCombat : MonoBehaviour
         {
             Health targetHealth = target.GetComponentInParent<Health>();
 
-            if (targetHealth != null &&
-                targetHealth != health &&
-                damagedTargets.Add(targetHealth))
+            if (targetHealth == null ||
+                targetHealth == health ||
+                targetHealth.IsDead)
+            {
+                continue;
+            }
+
+            if (!HasClearAttackPath(target))
+                continue;
+
+            if (damagedTargets.Add(targetHealth))
             {
                 targetHealth.TakeDamage(attackDamage);
             }
         }
+    }
+
+    private bool HasClearAttackPath(Collider2D target)
+    {
+        Vector2 origin = bodyCollider != null
+            ? (Vector2)bodyCollider.bounds.center
+            : (Vector2)transform.position;
+
+        Vector2 destination = target.bounds.center;
+
+        RaycastHit2D hit = Physics2D.Linecast(
+            origin,
+            destination,
+            obstacleLayers
+        );
+
+        bool isClear = hit.collider == null;
+
+        Debug.DrawLine(
+            origin,
+            destination,
+            isClear ? Color.green : Color.red,
+            0.5f
+        );
+
+        return isClear;
     }
 
     private void OnDrawGizmosSelected()

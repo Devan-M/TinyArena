@@ -250,6 +250,9 @@ MonoBehaviour:
   targetLayers:
     serializedVersion: 2
     m_Bits: 128
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!114 &-1420087419354074961
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -279,7 +282,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aff350ae59070384aadbd025ee377ef6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::YSort
-  spriteRenderer: {fileID: 5123828566641531775}
+  targetRenderer: {fileID: 5123828566641531775}
   sortingCollider: {fileID: 1198728088691500708}
   sortingMultiplier: 100
   sortingOffset: 0

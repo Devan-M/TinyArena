@@ -219,6 +219,9 @@ MonoBehaviour:
   targetLayers:
     serializedVersion: 2
     m_Bits: 64
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!114 &8137040440959200511
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248,6 +251,9 @@ MonoBehaviour:
   separationSmoothTime: 0.2
   facingThreshold: 0.2
   facingChangeCooldown: 0.15
+  stuckCheckInterval: 1
+  stuckMinDistance: 0.2
+  recoveryDuration: 0.8
 --- !u!114 &9010298947264486757
 MonoBehaviour:
   m_ObjectHideFlags: 0
