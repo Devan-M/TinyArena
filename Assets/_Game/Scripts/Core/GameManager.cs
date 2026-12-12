@@ -1,0 +1,188 @@
+
+using UnityEngine;
+using System;
+
+public class GameManager : MonoBehaviour
+{
+    public static GameManager Instance { get; private set; }
+
+    [Header("Game Settings")]
+    [SerializeField] private bool startAutomatically = true;
+
+    [Header("Player References")]
+    [SerializeField] private ResourceInventory playerInventory;
+
+    [Header("Score Settings")]
+    [SerializeField, Min(0)] private int pointsPerKill = 100;
+    [SerializeField, Min(0)] private int pointsPerSecond = 1;
+    [SerializeField, Min(0)] private int pointsPerWood = 10;
+    [SerializeField, Min(0)] private int pointsPerGold = 50;
+
+    public GameState CurrentState { get; private set; }
+        = GameState.Ready;
+
+    public bool IsPlaying =>
+        CurrentState == GameState.Playing;
+
+    public int EnemiesKilled { get; private set; }
+
+    public float SurvivalTime { get; private set; }
+
+    public int SurvivalSeconds =>
+        Mathf.FloorToInt(SurvivalTime);
+
+    public event Action<int> OnSurvivalTimeChanged;
+
+    private int lastReportedSecond;
+
+    public event Action<int> OnEnemiesKilledChanged;
+
+    public event Action<GameState> OnGameStateChanged;
+
+    public int Score { get; private set; }
+
+    public event Action<int> OnScoreChanged;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        Time.timeScale = 1f;
+    }
+
+    private void Start()
+    {
+        if (Instance != this)
+            return;
+
+        if (playerInventory != null)
+        {
+            playerInventory.OnResourceCollected += HandleResourceCollected;
+        }
+        else
+        {
+            Debug.LogWarning("Player Inventory not configured.");
+        }
+
+        if (startAutomatically)
+            StartGame();
+    }
+
+    private void Update()
+    {
+        if (!IsPlaying)
+            return;
+
+        SurvivalTime += Time.deltaTime;
+
+        int currentSecond = SurvivalSeconds;
+
+        if (currentSecond != lastReportedSecond)
+        {
+            int elapsedSeconds =
+                currentSecond - lastReportedSecond;
+
+            lastReportedSecond = currentSecond;
+
+            AddScore(elapsedSeconds * pointsPerSecond);
+
+            OnSurvivalTimeChanged?.Invoke(currentSecond);
+
+            Debug.Log($"Survival Time: {GetFormattedSurvivalTime()}");
+        }
+    }
+
+    public void StartGame()
+    {
+        if (CurrentState != GameState.Ready)
+            return;
+
+        Time.timeScale = 1f;
+        EnemiesKilled = 0;
+        SurvivalTime = 0f;
+        lastReportedSecond = 0;
+        Score = 0;
+        SetState(GameState.Playing);
+    }
+
+    public void RegisterEnemyKill()
+    {
+        if (!IsPlaying)
+            return;
+
+        EnemiesKilled++;
+
+        AddScore(pointsPerKill);
+
+        Debug.Log($"Enemies Killed: {EnemiesKilled}");
+
+        OnEnemiesKilledChanged?.Invoke(EnemiesKilled);
+    }
+
+    public string GetFormattedSurvivalTime()
+    {
+        int totalSeconds = SurvivalSeconds;
+
+        int minutes = totalSeconds / 60;
+        int seconds = totalSeconds % 60;
+
+        return $"{minutes:00}:{seconds:00}";
+    }
+
+    private void HandleResourceCollected(
+    ResourceType type,
+    int amount)
+    {
+        if (!IsPlaying || amount <= 0)
+            return;
+
+        int points = type switch
+        {
+            ResourceType.Wood => pointsPerWood * amount,
+            ResourceType.Gold => pointsPerGold * amount,
+            _ => 0
+        };
+
+        AddScore(points);
+    }
+
+    private void AddScore(int points)
+    {
+        if (!IsPlaying || points <= 0)
+            return;
+
+        Score += points;
+
+        OnScoreChanged?.Invoke(Score);
+
+        Debug.Log($"Score: {Score}");
+    }
+
+    private void SetState(GameState newState)
+    {
+        if (CurrentState == newState)
+            return;
+
+        CurrentState = newState;
+
+        Debug.Log($"Game State: {CurrentState}");
+
+        OnGameStateChanged?.Invoke(CurrentState);
+    }
+
+    private void OnDestroy()
+    {
+        if (playerInventory != null)
+        {
+            playerInventory.OnResourceCollected -= HandleResourceCollected;
+        }
+
+        if (Instance == this)
+            Instance = null;
+    }
+}

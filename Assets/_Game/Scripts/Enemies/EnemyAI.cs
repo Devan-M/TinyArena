@@ -40,6 +40,11 @@ public class EnemyAI : MonoBehaviour
     private WarriorCombat combat;
     private Health health;
 
+    private float speedMultiplier = 1f;
+
+    public float CurrentMoveSpeed =>
+        moveSpeed * speedMultiplier;
+
     private float nextFacingChangeTime;
 
     private int avoidanceSide;
@@ -70,6 +75,11 @@ public class EnemyAI : MonoBehaviour
         capsuleCollider = GetComponent<CapsuleCollider2D>();
         combat = GetComponent<WarriorCombat>();
         health = GetComponent<Health>();
+    }
+
+    public void SetSpeedMultiplier(float multiplier)
+    {
+        speedMultiplier = Mathf.Max(0f, multiplier);
     }
 
     private void Start()
@@ -164,7 +174,7 @@ public class EnemyAI : MonoBehaviour
         UpdateFacing(movementDirection);
 
         rb.linearVelocity =
-            movementDirection * moveSpeed;
+    movementDirection * CurrentMoveSpeed;
 
         anim.SetBool("IsMoving", true);
     }
@@ -438,7 +448,7 @@ public class EnemyAI : MonoBehaviour
         UpdateFacing(recoveryDirection);
 
         rb.linearVelocity =
-            recoveryDirection * moveSpeed;
+    recoveryDirection * CurrentMoveSpeed;
 
         anim.SetBool("IsMoving", true);
 

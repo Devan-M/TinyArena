@@ -5,6 +5,7 @@ using UnityEngine;
 public class EnemyDeath : MonoBehaviour
 {
     private Health health;
+    private bool deathHandled;
 
     private void Awake()
     {
@@ -23,6 +24,16 @@ public class EnemyDeath : MonoBehaviour
 
     private void HandleDeath()
     {
+        if (deathHandled)
+            return;
+
+        deathHandled = true;
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.RegisterEnemyKill();
+        }
+
         Destroy(gameObject);
     }
 }

@@ -119,6 +119,76 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &8233713
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8233715}
+  - component: {fileID: 8233714}
+  - component: {fileID: 8233716}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &8233714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8233713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcd2dbcd3078f314b89e3a7ade8da9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  startAutomatically: 1
+  playerInventory: {fileID: 127091964}
+  pointsPerKill: 100
+  pointsPerSecond: 1
+  pointsPerWood: 10
+  pointsPerGold: 50
+--- !u!4 &8233715
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8233713}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8233716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8233713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc1c1c3751768234c952e8334b7e60c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DifficultyManager
+  secondsPerLevel: 5
+  maxDifficultyLevel: 10
+  extraEnemiesPerLevel: 2
+  spawnIntervalReduction: 0.3
+  minSpawnInterval: 0.5
+  speedIncreasePerLevel: 0.05
+  damageIncreasePerLevel: 0.1
 --- !u!4 &57319046 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1737155870780929174, guid: a9c2cf5f978c4dd41ab4080e43fd98a1, type: 3}
@@ -7341,6 +7411,17 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &127091964 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -2725284252292613882, guid: a9c2cf5f978c4dd41ab4080e43fd98a1, type: 3}
+  m_PrefabInstance: {fileID: 4112626743046873678}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 607565370877a154998670bbbe742f2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceInventory
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -7655,8 +7736,9 @@ MonoBehaviour:
   player: {fileID: 57319049}
   mainCamera: {fileID: 519420031}
   worldGenerator: {fileID: 2060793973}
+  difficultyManager: {fileID: 8233716}
   spawnInterval: 3
-  maxEnemies: 1
+  maxEnemies: 4
   spawnMargin: 2
   spawnExtraDistance: 2
   blockedLayers:
@@ -7859,6 +7941,13 @@ MonoBehaviour:
     footprintRadius: 0.3
     spawnChance: 0.1
     respectSafeZone: 1
+  dropObstacleLayers:
+    serializedVersion: 2
+    m_Bits: 256
+  dropClearanceRadius: 0.35
+  dropSearchStep: 0.25
+  dropSearchRings: 12
+  dropSearchDirections: 16
 --- !u!4 &2060793974
 Transform:
   m_ObjectHideFlags: 0
@@ -7942,3 +8031,4 @@ SceneRoots:
   - {fileID: 911524715}
   - {fileID: 2060793974}
   - {fileID: 1061216051}
+  - {fileID: 8233715}

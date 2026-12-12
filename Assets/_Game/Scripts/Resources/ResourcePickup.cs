@@ -68,7 +68,7 @@ public class ResourcePickup : MonoBehaviour
             );
         }
 
-        inventory.AddResource(resourceType, amount);
+        inventory.CollectResource(resourceType, amount);
 
         Destroy(gameObject);
     }

@@ -8,6 +8,7 @@ public class ResourceInventory : MonoBehaviour
     private readonly Dictionary<ResourceType, int> resources = new();
 
     public event Action<ResourceType, int> OnResourceChanged;
+    public event Action<ResourceType, int> OnResourceCollected;
 
     public int GetAmount(ResourceType type)
     {
@@ -28,6 +29,16 @@ public class ResourceInventory : MonoBehaviour
         OnResourceChanged?.Invoke(type, newAmount);
 
         Debug.Log($"Inventário | {type}: {newAmount}");
+    }
+
+    public void CollectResource(ResourceType type, int amount = 1)
+    {
+        if (amount <= 0)
+            return;
+
+        AddResource(type, amount);
+
+        OnResourceCollected?.Invoke(type, amount);
     }
 
     public bool HasResource(ResourceType type, int amount)

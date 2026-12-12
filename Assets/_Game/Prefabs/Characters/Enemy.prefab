@@ -215,7 +215,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarriorCombat
   attackPoint: {fileID: 8901009212691720984}
   attackRadius: 0.6
-  attackDamage: 10
+  attackDamage: 1
   attackCooldown: 1.2
   targetLayers:
     serializedVersion: 2

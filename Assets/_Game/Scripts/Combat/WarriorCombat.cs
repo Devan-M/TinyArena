@@ -25,12 +25,22 @@ public class WarriorCombat : MonoBehaviour
     private Collider2D bodyCollider;
     private float nextAttackTime;
 
+    private float damageMultiplier = 1f;
+
+    public int CurrentAttackDamage =>
+        Mathf.RoundToInt(attackDamage * damageMultiplier);
+
     private void Awake()
     {
         anim = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         health = GetComponent<Health>();
         bodyCollider = GetComponent<Collider2D>();
+    }
+
+    public void SetDamageMultiplier(float multiplier)
+    {
+        damageMultiplier = Mathf.Max(0f, multiplier);
     }
 
     public void TryAttack()
@@ -79,7 +89,7 @@ public class WarriorCombat : MonoBehaviour
 
             if (damagedTargets.Add(targetHealth))
             {
-                targetHealth.TakeDamage(attackDamage);
+                targetHealth.TakeDamage(CurrentAttackDamage);
             }
         }
 

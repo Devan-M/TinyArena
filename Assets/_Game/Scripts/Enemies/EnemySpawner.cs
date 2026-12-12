@@ -8,6 +8,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private WarriorAppearance player;
     [SerializeField] private Camera mainCamera;
     [SerializeField] private WorldGenerator worldGenerator;
+    [SerializeField] private DifficultyManager difficultyManager;
 
     [Header("Spawn Settings")]
     [SerializeField] private float spawnInterval = 3f;
@@ -30,6 +31,18 @@ public class EnemySpawner : MonoBehaviour
 
     private readonly List<GameObject> enemies = new();
 
+    public int CurrentMaxEnemies =>
+    difficultyManager != null
+        ? difficultyManager.GetMaxEnemies(maxEnemies)
+        : maxEnemies;
+
+    public float CurrentSpawnInterval =>
+        difficultyManager != null
+            ? difficultyManager.GetSpawnInterval(spawnInterval)
+            : spawnInterval;
+
+    public int ActiveEnemyCount => enemies.Count;
+
     private void Start()
     {
         if (mainCamera == null)
@@ -37,6 +50,12 @@ public class EnemySpawner : MonoBehaviour
 
         if (player != null)
             playerHealth = player.GetComponent<Health>();
+
+        if (difficultyManager != null)
+        {
+            difficultyManager.OnDifficultyChanged +=
+                HandleDifficultyChanged;
+        }
     }
 
     private void LateUpdate()
@@ -57,12 +76,56 @@ public class EnemySpawner : MonoBehaviour
 
         timer += Time.deltaTime;
 
-        if (timer >= spawnInterval &&
-            enemies.Count < maxEnemies)
+        if (timer >= CurrentSpawnInterval &&
+            enemies.Count < CurrentMaxEnemies)
         {
             timer = 0f;
             SpawnEnemy();
         }
+    }
+
+    private void ApplyEnemyDifficulty(GameObject enemy)
+    {
+        if (enemy == null)
+            return;
+
+        float speedMultiplier = difficultyManager != null
+            ? difficultyManager.SpeedMultiplier
+            : 1f;
+
+        float damageMultiplier = difficultyManager != null
+            ? difficultyManager.DamageMultiplier
+            : 1f;
+
+        EnemyAI enemyAI = enemy.GetComponent<EnemyAI>();
+
+        WarriorCombat combat =
+            enemy.GetComponent<WarriorCombat>();
+
+        if (enemyAI != null)
+        {
+            enemyAI.SetSpeedMultiplier(speedMultiplier);
+        }
+
+        if (combat != null)
+        {
+            combat.SetDamageMultiplier(damageMultiplier);
+        }
+    }
+
+    private void HandleDifficultyChanged(int level)
+    {
+        foreach (GameObject enemy in enemies)
+        {
+            ApplyEnemyDifficulty(enemy);
+        }
+
+        Debug.Log(
+            $"Enemy Difficulty Updated | " +
+            $"Level: {level} | " +
+            $"Speed: {difficultyManager.SpeedMultiplier:P0} | " +
+            $"Damage: {difficultyManager.DamageMultiplier:P0}"
+        );
     }
 
     private void SpawnEnemy()
@@ -115,7 +178,15 @@ public class EnemySpawner : MonoBehaviour
                 appearance.SetColor(randomColor);
             }
 
+            ApplyEnemyDifficulty(enemy);
+
             enemies.Add(enemy);
+
+            Debug.Log(
+    $"Enemy Spawned | " +
+    $"Active: {ActiveEnemyCount}/{CurrentMaxEnemies} | " +
+    $"Interval: {CurrentSpawnInterval:F2}s"
+);
 
             return;
         }
@@ -202,6 +273,15 @@ public class EnemySpawner : MonoBehaviour
                     enemies.RemoveAt(i);
                 }
             }
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (difficultyManager != null)
+        {
+            difficultyManager.OnDifficultyChanged -=
+                HandleDifficultyChanged;
         }
     }
 }
