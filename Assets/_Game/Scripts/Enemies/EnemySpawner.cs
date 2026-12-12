@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -7,25 +6,54 @@ public class EnemySpawner : MonoBehaviour
     [Header("References")]
     [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private WarriorAppearance player;
+    [SerializeField] private Camera mainCamera;
+    [SerializeField] private WorldGenerator worldGenerator;
 
     [Header("Spawn Settings")]
     [SerializeField] private float spawnInterval = 3f;
-    [SerializeField] private float spawnDistance = 7f;
     [SerializeField] private int maxEnemies = 10;
 
+    [Header("Camera Settings")]
+    [SerializeField] private float spawnMargin = 2f;
+    [SerializeField] private float spawnExtraDistance = 2f;
+
+    [Header("Collision Settings")]
+    [SerializeField] private LayerMask blockedLayers;
+    [SerializeField] private float spawnCheckRadius = 0.5f;
+    [SerializeField] private int maxSpawnAttempts = 30;
+
+    [Header("Despawn Settings")]
+    [SerializeField] private float despawnDistance = 35f;
+
     private float timer;
+    private Health playerHealth;
 
     private readonly List<GameObject> enemies = new();
 
-    private void Update()
+    private void Start()
     {
-        if (player == null)
-            return;
+        if (mainCamera == null)
+            mainCamera = Camera.main;
 
-        if (player.GetComponent<Health>().IsDead)
+        if (player != null)
+            playerHealth = player.GetComponent<Health>();
+    }
+
+    private void LateUpdate()
+    {
+        if (player == null ||
+            playerHealth == null ||
+            playerHealth.IsDead ||
+            mainCamera == null ||
+            worldGenerator == null ||
+            enemyPrefab == null)
+        {
             return;
+        }
 
         enemies.RemoveAll(enemy => enemy == null);
+
+        RemoveDistantEnemies();
 
         timer += Time.deltaTime;
 
@@ -39,41 +67,141 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnEnemy()
     {
-        float angle = Random.Range(0f, Mathf.PI * 2f);
-
-        Vector2 direction = new Vector2(
-            Mathf.Cos(angle),
-            Mathf.Sin(angle)
-        );
-
-        Vector3 spawnPosition = player.transform.position
-            + (Vector3)(direction * spawnDistance);
-
-        GameObject enemy = Instantiate(
-            enemyPrefab,
-            spawnPosition,
-            Quaternion.identity
-        );
-
-        WarriorAppearance appearance =
-            enemy.GetComponent<WarriorAppearance>();
-
-        List<WarriorColor> availableColors = new()
+        for (int attempt = 0;
+             attempt < maxSpawnAttempts;
+             attempt++)
         {
-            WarriorColor.Blue,
-            WarriorColor.Purple,
-            WarriorColor.Red,
-            WarriorColor.Yellow
-        };
+            Vector3 spawnPosition = GetOffscreenPosition();
 
-        availableColors.Remove(player.CurrentColor);
+            // Verifica se o chunk está carregado.
+            if (!worldGenerator.IsPositionLoaded(spawnPosition))
+                continue;
 
-        WarriorColor randomColor = availableColors[
-            Random.Range(0, availableColors.Count)
-        ];
+            // Verifica obstáculos e outros personagens.
+            Collider2D collision = Physics2D.OverlapCircle(
+                spawnPosition,
+                spawnCheckRadius,
+                blockedLayers
+            );
 
-        appearance.SetColor(randomColor);
+            if (collision != null)
+                continue;
 
-        enemies.Add(enemy);
+            GameObject enemy = Instantiate(
+                enemyPrefab,
+                spawnPosition,
+                Quaternion.identity
+            );
+
+            WarriorAppearance appearance =
+                enemy.GetComponent<WarriorAppearance>();
+
+            if (appearance != null)
+            {
+                List<WarriorColor> availableColors = new()
+                {
+                    WarriorColor.Blue,
+                    WarriorColor.Purple,
+                    WarriorColor.Red,
+                    WarriorColor.Yellow
+                };
+
+                availableColors.Remove(player.CurrentColor);
+
+                WarriorColor randomColor = availableColors[
+                    Random.Range(0, availableColors.Count)
+                ];
+
+                appearance.SetColor(randomColor);
+            }
+
+            enemies.Add(enemy);
+
+            return;
+        }
+    }
+
+    private Vector3 GetOffscreenPosition()
+    {
+        float halfHeight = mainCamera.orthographicSize;
+        float halfWidth = halfHeight * mainCamera.aspect;
+
+        Vector3 cameraPosition = mainCamera.transform.position;
+
+        float distance = spawnMargin +
+            Random.Range(0f, spawnExtraDistance);
+
+        float x = 0f;
+        float y = 0f;
+
+        int side = Random.Range(0, 4);
+
+        switch (side)
+        {
+            case 0: // Esquerda
+                x = -halfWidth - distance;
+                y = Random.Range(-halfHeight, halfHeight);
+                break;
+
+            case 1: // Direita
+                x = halfWidth + distance;
+                y = Random.Range(-halfHeight, halfHeight);
+                break;
+
+            case 2: // Superior
+                x = Random.Range(-halfWidth, halfWidth);
+                y = halfHeight + distance;
+                break;
+
+            case 3: // Inferior
+                x = Random.Range(-halfWidth, halfWidth);
+                y = -halfHeight - distance;
+                break;
+        }
+
+        return new Vector3(
+            cameraPosition.x + x,
+            cameraPosition.y + y,
+            player.transform.position.z
+        );
+    }
+
+    private void RemoveDistantEnemies()
+    {
+        for (int i = enemies.Count - 1; i >= 0; i--)
+        {
+            GameObject enemy = enemies[i];
+
+            if (enemy == null)
+            {
+                enemies.RemoveAt(i);
+                continue;
+            }
+
+            float distance = Vector2.Distance(
+                player.transform.position,
+                enemy.transform.position
+            );
+
+            if (distance > despawnDistance)
+            {
+                Vector3 viewportPosition =
+                    mainCamera.WorldToViewportPoint(
+                        enemy.transform.position
+                    );
+
+                bool outsideCamera =
+                    viewportPosition.x < -0.2f ||
+                    viewportPosition.x > 1.2f ||
+                    viewportPosition.y < -0.2f ||
+                    viewportPosition.y > 1.2f;
+
+                if (outsideCamera)
+                {
+                    Destroy(enemy);
+                    enemies.RemoveAt(i);
+                }
+            }
+        }
     }
 }

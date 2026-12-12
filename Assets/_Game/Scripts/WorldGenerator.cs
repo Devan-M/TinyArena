@@ -31,13 +31,16 @@ public class WorldGenerator : MonoBehaviour
     {
         public Vector2 position;
         public float minDistance;
+        public float footprintRadius;
 
         public SpawnedPosition(
             Vector2 position,
-            float minDistance)
+            float minDistance,
+            float footprintRadius)
         {
             this.position = position;
             this.minDistance = minDistance;
+            this.footprintRadius = footprintRadius;
         }
     }
 
@@ -189,11 +192,11 @@ public class WorldGenerator : MonoBehaviour
     }
 
     void GenerateGroup(
-        Vector2Int chunk,
-        EnvironmentSpawnGroup group,
-        System.Random random,
-        List<GameObject> objects,
-        List<SpawnedPosition> occupiedPositions)
+    Vector2Int chunk,
+    EnvironmentSpawnGroup group,
+    System.Random random,
+    List<GameObject> objects,
+    List<SpawnedPosition> occupiedPositions)
     {
         int minimum = Mathf.Max(0, group.minPerChunk);
 
@@ -210,6 +213,16 @@ public class WorldGenerator : MonoBehaviour
         int spawnedCount = 0;
         int attempts = 0;
         int maxAttempts = targetCount * 20;
+
+        float footprintRadius = Mathf.Max(
+            0f,
+            group.footprintRadius
+        );
+
+        float borderMargin = Mathf.Max(
+            footprintRadius,
+            group.minDistance
+        );
 
         while (spawnedCount < targetCount &&
                attempts < maxAttempts)
@@ -228,18 +241,30 @@ public class WorldGenerator : MonoBehaviour
             Vector3 position =
                 groundTilemap.GetCellCenterWorld(cell);
 
-            if (group.respectSafeZone &&
-                Vector2.Distance(
-                    position,
-                    initialPlayerPosition
-                ) < safeSpawnRadius)
+            // Evita sobreposição entre chunks.
+            if (!IsInsideChunk(
+                chunk,
+                position,
+                borderMargin))
             {
                 continue;
             }
 
+            // Protege a área inicial do jogador.
+            if (group.respectSafeZone &&
+                Vector2.Distance(
+                    position,
+                    initialPlayerPosition
+                ) < safeSpawnRadius + footprintRadius)
+            {
+                continue;
+            }
+
+            // Verifica o espaço disponível.
             if (!IsPositionAvailable(
                 position,
                 group.minDistance,
+                footprintRadius,
                 occupiedPositions))
             {
                 continue;
@@ -264,7 +289,8 @@ public class WorldGenerator : MonoBehaviour
             occupiedPositions.Add(
                 new SpawnedPosition(
                     position,
-                    group.minDistance
+                    group.minDistance,
+                    footprintRadius
                 )
             );
 
@@ -273,16 +299,18 @@ public class WorldGenerator : MonoBehaviour
     }
 
     bool IsPositionAvailable(
-        Vector2 position,
-        float minDistance,
-        List<SpawnedPosition> occupiedPositions)
+    Vector2 position,
+    float minDistance,
+    float footprintRadius,
+    List<SpawnedPosition> occupiedPositions)
     {
         foreach (SpawnedPosition occupied
                  in occupiedPositions)
         {
             float requiredDistance = Mathf.Max(
                 minDistance,
-                occupied.minDistance
+                occupied.minDistance,
+                footprintRadius + occupied.footprintRadius
             );
 
             if (Vector2.Distance(
@@ -295,6 +323,45 @@ public class WorldGenerator : MonoBehaviour
         }
 
         return true;
+    }
+
+    bool IsInsideChunk(
+    Vector2Int chunk,
+    Vector3 position,
+    float margin)
+    {
+        Vector3 start = groundTilemap.CellToWorld(
+            new Vector3Int(
+                chunk.x * chunkSize,
+                chunk.y * chunkSize,
+                0
+            )
+        );
+
+        Vector3 end = groundTilemap.CellToWorld(
+            new Vector3Int(
+                (chunk.x + 1) * chunkSize,
+                (chunk.y + 1) * chunkSize,
+                0
+            )
+        );
+
+        return position.x >= start.x + margin &&
+               position.x <= end.x - margin &&
+               position.y >= start.y + margin &&
+               position.y <= end.y - margin;
+    }
+
+    public bool IsPositionLoaded(Vector3 position)
+    {
+        Vector3Int cell = groundTilemap.WorldToCell(position);
+
+        Vector2Int chunk = new Vector2Int(
+            Mathf.FloorToInt((float)cell.x / chunkSize),
+            Mathf.FloorToInt((float)cell.y / chunkSize)
+        );
+
+        return loadedChunks.Contains(chunk);
     }
 
     int GetChunkSeed(Vector2Int chunk)

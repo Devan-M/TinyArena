@@ -7615,7 +7615,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &911524714
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7630,9 +7630,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyPrefab: {fileID: 6742752460945137593, guid: 27900394f1a3316438002462cd672474, type: 3}
   player: {fileID: 57319049}
+  mainCamera: {fileID: 519420031}
+  worldGenerator: {fileID: 2060793973}
   spawnInterval: 3
-  spawnDistance: 7
   maxEnemies: 10
+  spawnMargin: 2
+  spawnExtraDistance: 2
+  blockedLayers:
+    serializedVersion: 2
+    m_Bits: 448
+  spawnCheckRadius: 0.5
+  maxSpawnAttempts: 30
+  despawnDistance: 35
 --- !u!4 &911524715
 Transform:
   m_ObjectHideFlags: 0
@@ -7725,6 +7734,7 @@ MonoBehaviour:
     minPerChunk: 3
     maxPerChunk: 6
     minDistance: 3
+    footprintRadius: 0.6
     spawnChance: 1
     respectSafeZone: 1
   - groupName: Bushes
@@ -7737,6 +7747,7 @@ MonoBehaviour:
     minPerChunk: 6
     maxPerChunk: 12
     minDistance: 2
+    footprintRadius: 0.4
     spawnChance: 1
     respectSafeZone: 1
   - groupName: Mushrooms
@@ -7747,6 +7758,7 @@ MonoBehaviour:
     minPerChunk: 4
     maxPerChunk: 8
     minDistance: 1
+    footprintRadius: 0.2
     spawnChance: 1
     respectSafeZone: 1
   - groupName: Pumpkins
@@ -7756,6 +7768,7 @@ MonoBehaviour:
     minPerChunk: 1
     maxPerChunk: 3
     minDistance: 2
+    footprintRadius: 0.3
     spawnChance: 0.5
     respectSafeZone: 1
   - groupName: Bones
@@ -7765,6 +7778,7 @@ MonoBehaviour:
     minPerChunk: 1
     maxPerChunk: 3
     minDistance: 2
+    footprintRadius: 0.3
     spawnChance: 0.5
     respectSafeZone: 1
   - groupName: Signs
@@ -7774,6 +7788,7 @@ MonoBehaviour:
     minPerChunk: 1
     maxPerChunk: 1
     minDistance: 4
+    footprintRadius: 0.4
     spawnChance: 0.15
     respectSafeZone: 1
   - groupName: Scarecrows
@@ -7782,7 +7797,26 @@ MonoBehaviour:
     minPerChunk: 1
     maxPerChunk: 1
     minDistance: 4
+    footprintRadius: 0.4
     spawnChance: 0.1
+    respectSafeZone: 1
+  - groupName: Trees
+    prefabs:
+    - {fileID: 1508703020882403991, guid: b589a762f9f873a4fb47aa0a3d6749fc, type: 3}
+    minPerChunk: 2
+    maxPerChunk: 4
+    minDistance: 4
+    footprintRadius: 0.8
+    spawnChance: 1
+    respectSafeZone: 1
+  - groupName: Elevations
+    prefabs:
+    - {fileID: 1253546556612609524, guid: f2cfb9e9cf7488948a317ad2234ec36f, type: 3}
+    minPerChunk: 1
+    maxPerChunk: 2
+    minDistance: 5
+    footprintRadius: 2.2
+    spawnChance: 0.7
     respectSafeZone: 1
 --- !u!4 &2060793974
 Transform:

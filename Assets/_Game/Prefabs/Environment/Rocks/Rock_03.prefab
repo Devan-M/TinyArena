@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1996282785819259416}
   - component: {fileID: 1221074688328225791}
   - component: {fileID: 724454573852054219}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Rock_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -142,7 +142,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aff350ae59070384aadbd025ee377ef6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::YSort
-  spriteRenderer: {fileID: 1996282785819259416}
+  targetRenderer: {fileID: 1996282785819259416}
   sortingCollider: {fileID: 1221074688328225791}
   sortingMultiplier: 100
   sortingOffset: 0

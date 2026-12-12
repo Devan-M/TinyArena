@@ -1,9 +1,12 @@
+
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class YSort : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private SpriteRenderer spriteRenderer;
+    [FormerlySerializedAs("spriteRenderer")]
+    [SerializeField] private Renderer targetRenderer;
     [SerializeField] private Collider2D sortingCollider;
 
     [Header("Sorting Settings")]
@@ -12,9 +15,9 @@ public class YSort : MonoBehaviour
 
     void Awake()
     {
-        if (spriteRenderer == null)
+        if (targetRenderer == null)
         {
-            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+            targetRenderer = GetComponentInChildren<Renderer>();
         }
 
         if (sortingCollider == null)
@@ -25,14 +28,14 @@ public class YSort : MonoBehaviour
 
     void LateUpdate()
     {
-        if (spriteRenderer == null)
+        if (targetRenderer == null)
             return;
 
         float yPosition = sortingCollider != null
             ? sortingCollider.bounds.min.y
             : transform.position.y;
 
-        spriteRenderer.sortingOrder = Mathf.Clamp(
+        targetRenderer.sortingOrder = Mathf.Clamp(
             Mathf.RoundToInt(-yPosition * sortingMultiplier)
             + sortingOffset,
             -32768,
