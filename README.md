@@ -13,6 +13,7 @@
 ![C#](https://img.shields.io/badge/C%23-Programming-purple)
 ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 ![Status](https://img.shields.io/badge/status-completed-green)
+![License](https://img.shields.io/badge/license-MIT-green)
 
 ## Sobre o projeto
 
@@ -187,6 +188,17 @@ Consulte [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) para informações sob
 - Configurações de áudio e vídeo.
 - Ranking de pontuações.
 - Otimizações de desempenho.
+
+## Licença
+
+O código-fonte próprio deste projeto está licenciado
+sob a licença MIT.
+
+Consulte o arquivo [LICENSE](LICENSE) para mais detalhes.
+
+Os assets de terceiros permanecem sujeitos às suas
+respectivas licenças, conforme documentado em
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Autor
 
