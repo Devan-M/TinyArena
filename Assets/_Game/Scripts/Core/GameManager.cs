@@ -1,7 +1,7 @@
-
 using UnityEngine;
 using System;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class GameManager : MonoBehaviour
 {
@@ -19,6 +19,11 @@ public class GameManager : MonoBehaviour
     [SerializeField, Min(0)] private int pointsPerSecond = 1;
     [SerializeField, Min(0)] private int pointsPerWood = 10;
     [SerializeField, Min(0)] private int pointsPerGold = 50;
+
+    [Header("Player Death Settings")]
+    [SerializeField] private GameObject deathEffectPrefab;
+    [SerializeField, Min(0.1f)]
+    private float deathEffectDuration = 1.8f;
 
     public GameState CurrentState { get; private set; }
         = GameState.Ready;
@@ -176,6 +181,61 @@ public class GameManager : MonoBehaviour
 
     private void HandlePlayerDeath()
     {
+        if (!IsPlaying)
+            return;
+
+        StartCoroutine(PlayerDeathSequence());
+    }
+
+    private IEnumerator PlayerDeathSequence()
+    {
+        Time.timeScale = 0f;
+
+        SetState(GameState.Dying);
+
+        if (playerHealth != null)
+        {
+            Transform player = playerHealth.transform;
+
+            if (deathEffectPrefab != null)
+            {
+                Instantiate(
+                    deathEffectPrefab,
+                    player.position,
+                    Quaternion.identity
+                );
+            }
+
+            SpriteRenderer[] renderers =
+                player.GetComponentsInChildren<SpriteRenderer>();
+
+            foreach (SpriteRenderer renderer in renderers)
+            {
+                renderer.enabled = false;
+            }
+
+            Collider2D[] colliders =
+                player.GetComponentsInChildren<Collider2D>();
+
+            foreach (Collider2D collider in colliders)
+            {
+                collider.enabled = false;
+            }
+
+            Rigidbody2D rb =
+                player.GetComponent<Rigidbody2D>();
+
+            if (rb != null)
+            {
+                rb.linearVelocity = Vector2.zero;
+                rb.simulated = false;
+            }
+        }
+
+        yield return new WaitForSecondsRealtime(
+            deathEffectDuration
+        );
+
         EndGame();
     }
 
@@ -213,7 +273,8 @@ public class GameManager : MonoBehaviour
 
     public void EndGame()
     {
-        if (!IsPlaying)
+        if (CurrentState != GameState.Playing &&
+            CurrentState != GameState.Dying)
             return;
 
         AudioManager.Instance?.PlayGameOver();
@@ -255,8 +316,9 @@ public class GameManager : MonoBehaviour
         CurrentState = newState;
 
         bool reduceMusic =
-            newState == GameState.Paused ||
-            newState == GameState.GameOver;
+    newState == GameState.Paused ||
+    newState == GameState.Dying ||
+    newState == GameState.GameOver;
 
         AudioManager.Instance?.SetMusicReduced(
             reduceMusic

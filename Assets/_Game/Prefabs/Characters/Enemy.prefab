@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: -4394063883205399594}
   - component: {fileID: -5617108764054228122}
   - component: {fileID: -6705636986002296456}
+  - component: {fileID: -9160930568168342262}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Untagged
@@ -272,6 +273,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 637b39bde54564c44bd1894f2729f7a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDeath
+  deathEffectPrefab: {fileID: 0}
 --- !u!114 &-4394063883205399594
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -322,6 +324,19 @@ MonoBehaviour:
   goldPickupPrefab: {fileID: 3128375029633484595, guid: ddacae6416f65a946a79133af0b0e635, type: 3}
   goldDropChance: 0.1
   dropRadius: 0.5
+--- !u!114 &-9160930568168342262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6742752460945137593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 637b39bde54564c44bd1894f2729f7a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDeath
+  deathEffectPrefab: {fileID: 3879721181361448473, guid: f95e084ea68c5ac498bae8d1981fe6d2, type: 3}
 --- !u!1 &8297653053959544434
 GameObject:
   m_ObjectHideFlags: 0

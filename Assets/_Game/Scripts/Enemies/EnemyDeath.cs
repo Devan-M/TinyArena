@@ -1,9 +1,11 @@
-
 using UnityEngine;
 
 [RequireComponent(typeof(Health))]
 public class EnemyDeath : MonoBehaviour
 {
+    [Header("Death Effect")]
+    [SerializeField] private GameObject deathEffectPrefab;
+
     private Health health;
     private bool deathHandled;
 
@@ -30,6 +32,15 @@ public class EnemyDeath : MonoBehaviour
         deathHandled = true;
 
         AudioManager.Instance?.PlayEnemyDeath();
+
+        if (deathEffectPrefab != null)
+        {
+            Instantiate(
+                deathEffectPrefab,
+                transform.position,
+                Quaternion.identity
+            );
+        }
 
         if (GameManager.Instance != null)
         {
