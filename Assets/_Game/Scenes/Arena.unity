@@ -157,6 +157,8 @@ MonoBehaviour:
   pointsPerSecond: 1
   pointsPerWood: 10
   pointsPerGold: 50
+  deathEffectPrefab: {fileID: 3879721181361448473, guid: f95e084ea68c5ac498bae8d1981fe6d2, type: 3}
+  deathEffectDuration: 1.8
 --- !u!4 &8233715
 Transform:
   m_ObjectHideFlags: 0
