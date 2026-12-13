@@ -95,6 +95,13 @@ public class EnemyAI : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (GameManager.Instance != null &&
+            !GameManager.Instance.IsPlaying)
+        {
+            StopMovement();
+            return;
+        }
+
         if (target == null || health.IsDead)
         {
             StopMovement();

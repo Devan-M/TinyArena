@@ -27,6 +27,15 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        if (GameManager.Instance != null &&
+    !GameManager.Instance.IsPlaying)
+        {
+            movement = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
+            anim.SetBool("IsMoving", false);
+            return;
+        }
+
         Keyboard keyboard = Keyboard.current;
 
         movement = Vector2.zero;
@@ -66,6 +75,13 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (GameManager.Instance != null &&
+            !GameManager.Instance.IsPlaying)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         rb.linearVelocity = movement * moveSpeed;
     }
 }

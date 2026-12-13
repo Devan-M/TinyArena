@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using System;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -183,7 +184,21 @@ public class GameManager : MonoBehaviour
         if (!IsPlaying)
             return;
 
+        Time.timeScale = 0f;
+
         SetState(GameState.GameOver);
+    }
+
+    public void RestartGame()
+    {
+        if (CurrentState != GameState.GameOver)
+            return;
+
+        Time.timeScale = 1f;
+
+        SceneManager.LoadScene(
+            SceneManager.GetActiveScene().buildIndex
+        );
     }
 
     private void SetState(GameState newState)

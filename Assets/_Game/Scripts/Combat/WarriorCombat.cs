@@ -45,6 +45,10 @@ public class WarriorCombat : MonoBehaviour
 
     public void TryAttack()
     {
+        if (GameManager.Instance != null &&
+            !GameManager.Instance.IsPlaying)
+            return;
+
         if (health.IsDead || Time.time < nextAttackTime)
             return;
 
@@ -55,6 +59,10 @@ public class WarriorCombat : MonoBehaviour
 
     public void DealDamage()
     {
+        if (GameManager.Instance != null &&
+    !GameManager.Instance.IsPlaying)
+            return;
+
         if (health.IsDead)
             return;
 

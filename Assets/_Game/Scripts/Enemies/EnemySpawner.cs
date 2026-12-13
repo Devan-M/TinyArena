@@ -60,6 +60,10 @@ public class EnemySpawner : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (GameManager.Instance != null &&
+    !GameManager.Instance.IsPlaying)
+            return;
+
         if (player == null ||
             playerHealth == null ||
             playerHealth.IsDead ||
