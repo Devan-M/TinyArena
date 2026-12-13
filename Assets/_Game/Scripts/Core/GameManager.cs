@@ -179,6 +179,32 @@ public class GameManager : MonoBehaviour
         EndGame();
     }
 
+    public void PauseGame()
+    {
+        if (CurrentState != GameState.Playing)
+            return;
+
+        Time.timeScale = 0f;
+        SetState(GameState.Paused);
+    }
+
+    public void ResumeGame()
+    {
+        if (CurrentState != GameState.Paused)
+            return;
+
+        Time.timeScale = 1f;
+        SetState(GameState.Playing);
+    }
+
+    public void TogglePause()
+    {
+        if (CurrentState == GameState.Playing)
+            PauseGame();
+        else if (CurrentState == GameState.Paused)
+            ResumeGame();
+    }
+
     public void EndGame()
     {
         if (!IsPlaying)
@@ -191,7 +217,8 @@ public class GameManager : MonoBehaviour
 
     public void RestartGame()
     {
-        if (CurrentState != GameState.GameOver)
+        if (CurrentState != GameState.GameOver &&
+            CurrentState != GameState.Paused)
             return;
 
         Time.timeScale = 1f;
