@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Player References")]
     [SerializeField] private ResourceInventory playerInventory;
+    [SerializeField] private Health playerHealth;
 
     [Header("Score Settings")]
     [SerializeField, Min(0)] private int pointsPerKill = 100;
@@ -67,6 +68,15 @@ public class GameManager : MonoBehaviour
         else
         {
             Debug.LogWarning("Player Inventory not configured.");
+        }
+
+        if (playerHealth != null)
+        {
+            playerHealth.OnDeath += HandlePlayerDeath;
+        }
+        else
+        {
+            Debug.LogWarning("Player Health not configured.");
         }
 
         if (startAutomatically)
@@ -163,6 +173,19 @@ public class GameManager : MonoBehaviour
         Debug.Log($"Score: {Score}");
     }
 
+    private void HandlePlayerDeath()
+    {
+        EndGame();
+    }
+
+    public void EndGame()
+    {
+        if (!IsPlaying)
+            return;
+
+        SetState(GameState.GameOver);
+    }
+
     private void SetState(GameState newState)
     {
         if (CurrentState == newState)
@@ -180,6 +203,11 @@ public class GameManager : MonoBehaviour
         if (playerInventory != null)
         {
             playerInventory.OnResourceCollected -= HandleResourceCollected;
+        }
+
+        if (playerHealth != null)
+        {
+            playerHealth.OnDeath -= HandlePlayerDeath;
         }
 
         if (Instance == this)
