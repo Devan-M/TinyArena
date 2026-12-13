@@ -93,4 +93,9 @@ public class GameOverUI : MonoBehaviour
                 HandleGameStateChanged;
         }
     }
+
+    public void OnMainMenuClicked()
+    {
+        gameManager?.ReturnToMainMenu();
+    }
 }

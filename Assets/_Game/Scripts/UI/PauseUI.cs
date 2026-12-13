@@ -46,4 +46,9 @@ public class PauseUI : MonoBehaviour
         if (gameManager != null)
             gameManager.OnGameStateChanged -= HandleGameStateChanged;
     }
+
+    public void OnMainMenuClicked()
+    {
+        gameManager?.ReturnToMainMenu();
+    }
 }
