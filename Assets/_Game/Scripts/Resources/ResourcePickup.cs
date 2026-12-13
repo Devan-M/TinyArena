@@ -74,6 +74,17 @@ public class ResourcePickup : MonoBehaviour
 
         inventory.CollectResource(resourceType, amount);
 
+        switch (resourceType)
+        {
+            case ResourceType.Wood:
+                AudioManager.Instance?.PlayWoodPickup();
+                break;
+
+            case ResourceType.Gold:
+                AudioManager.Instance?.PlayGoldPickup();
+                break;
+        }
+
         Destroy(gameObject);
     }
 }

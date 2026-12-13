@@ -25,8 +25,15 @@ public class Health : MonoBehaviour
 
         CurrentHealth = Mathf.Max(0, CurrentHealth - damage);
 
-        Debug.Log($"{gameObject.name} recebeu {damage} de dano. Vida: {CurrentHealth}/{maxHealth}");
+        if (!IsDead)
+        {
+            AudioManager.Instance?.PlayDamage();
+        }
 
+        Debug.Log(
+            $"{gameObject.name} recebeu {damage} de dano. " +
+            $"Vida: {CurrentHealth}/{maxHealth}"
+        );
 
         OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
 

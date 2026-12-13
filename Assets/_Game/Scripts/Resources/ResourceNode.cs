@@ -70,6 +70,11 @@ public class ResourceNode : MonoBehaviour
         }
         else
         {
+            if (resourceType == ResourceType.Wood)
+            {
+                AudioManager.Instance?.PlayTreeHit();
+            }
+
             OnHit?.Invoke(this);
         }
     }
@@ -80,6 +85,11 @@ public class ResourceNode : MonoBehaviour
             return;
 
         isDepleted = true;
+
+        if (resourceType == ResourceType.Wood)
+        {
+            AudioManager.Instance?.PlayTreeDestroy();
+        }
 
         OnDepleted?.Invoke(this);
     }

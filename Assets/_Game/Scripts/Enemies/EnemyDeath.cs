@@ -29,6 +29,8 @@ public class EnemyDeath : MonoBehaviour
 
         deathHandled = true;
 
+        AudioManager.Instance?.PlayEnemyDeath();
+
         if (GameManager.Instance != null)
         {
             GameManager.Instance.RegisterEnemyKill();

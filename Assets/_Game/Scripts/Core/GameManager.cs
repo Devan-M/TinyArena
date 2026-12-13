@@ -184,7 +184,10 @@ public class GameManager : MonoBehaviour
         if (CurrentState != GameState.Playing)
             return;
 
+        AudioManager.Instance?.PlayPause();
+
         Time.timeScale = 0f;
+
         SetState(GameState.Paused);
     }
 
@@ -193,7 +196,10 @@ public class GameManager : MonoBehaviour
         if (CurrentState != GameState.Paused)
             return;
 
+        AudioManager.Instance?.PlayResume();
+
         Time.timeScale = 1f;
+
         SetState(GameState.Playing);
     }
 
@@ -210,6 +216,8 @@ public class GameManager : MonoBehaviour
         if (!IsPlaying)
             return;
 
+        AudioManager.Instance?.PlayGameOver();
+
         Time.timeScale = 0f;
 
         SetState(GameState.GameOver);
@@ -221,6 +229,8 @@ public class GameManager : MonoBehaviour
             CurrentState != GameState.Paused)
             return;
 
+        AudioManager.Instance?.PlayButtonClick();
+
         Time.timeScale = 1f;
 
         SceneManager.LoadScene(
@@ -230,6 +240,8 @@ public class GameManager : MonoBehaviour
 
     public void ReturnToMainMenu()
     {
+        AudioManager.Instance?.PlayButtonClick();
+
         Time.timeScale = 1f;
 
         SceneManager.LoadScene("MainMenu");
@@ -241,6 +253,14 @@ public class GameManager : MonoBehaviour
             return;
 
         CurrentState = newState;
+
+        bool reduceMusic =
+            newState == GameState.Paused ||
+            newState == GameState.GameOver;
+
+        AudioManager.Instance?.SetMusicReduced(
+            reduceMusic
+        );
 
         Debug.Log($"Game State: {CurrentState}");
 

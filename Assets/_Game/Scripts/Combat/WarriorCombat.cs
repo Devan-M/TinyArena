@@ -54,6 +54,8 @@ public class WarriorCombat : MonoBehaviour
 
         nextAttackTime = Time.time + attackCooldown;
 
+        AudioManager.Instance?.PlayAttack();
+
         anim.SetTrigger("Attack");
     }
 

@@ -36,9 +36,12 @@ public class MainMenuUI : MonoBehaviour
         SelectColor(WarriorColor.Yellow);
     }
 
-    private void SelectColor(WarriorColor color)
+   private void SelectColor(WarriorColor color)
     {
+        AudioManager.Instance?.PlaySelection();
+
         GameSettings.SelectColor(color);
+
         RefreshSelection();
     }
 
@@ -61,6 +64,8 @@ public class MainMenuUI : MonoBehaviour
 
     public void OnPlayClicked()
     {
+        AudioManager.Instance?.PlayButtonClick();
+
         GameSettings.SelectColor(
             GameSettings.SelectedColor
         );
@@ -69,9 +74,10 @@ public class MainMenuUI : MonoBehaviour
 
         SceneManager.LoadScene("Arena");
     }
-
     public void OnQuitClicked()
     {
+        AudioManager.Instance?.PlayButtonClick();
+
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else

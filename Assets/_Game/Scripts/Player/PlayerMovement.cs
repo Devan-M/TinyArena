@@ -7,6 +7,12 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
 
+    [Header("Footstep Settings")]
+    [SerializeField, Min(0.1f)]
+    private float footstepInterval = 0.35f;
+
+    private float footstepTimer;
+
     private Rigidbody2D rb;
     private Vector2 movement;
 
@@ -33,6 +39,7 @@ public class PlayerMovement : MonoBehaviour
             movement = Vector2.zero;
             rb.linearVelocity = Vector2.zero;
             anim.SetBool("IsMoving", false);
+            footstepTimer = 0f;
             return;
         }
 
@@ -59,6 +66,8 @@ public class PlayerMovement : MonoBehaviour
 
         anim.SetBool("IsMoving", movement.sqrMagnitude > 0);
 
+        UpdateFootsteps();
+
         // Inverte o sprite conforme a direção horizontal.
         if (movement.x > 0)
             spriteRenderer.flipX = false;
@@ -70,6 +79,28 @@ public class PlayerMovement : MonoBehaviour
             Mouse.current.leftButton.wasPressedThisFrame)
         {
             combat.TryAttack();
+        }
+    }
+
+    private void UpdateFootsteps()
+    {
+        bool isMoving =
+            movement.sqrMagnitude > 0.01f &&
+            rb.linearVelocity.sqrMagnitude > 0.1f;
+
+        if (!isMoving)
+        {
+            footstepTimer = 0f;
+            return;
+        }
+
+        footstepTimer -= Time.deltaTime;
+
+        if (footstepTimer <= 0f)
+        {
+            AudioManager.Instance?.PlayFootstep();
+
+            footstepTimer = footstepInterval;
         }
     }
 
